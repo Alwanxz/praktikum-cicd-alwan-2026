@@ -1,0 +1,23 @@
+stages:
+  - install
+  - test
+  - build
+
+install_dependencies:
+  stage: install
+  image: node:20
+  script:
+    - npm install
+
+test_application:
+  stage: test
+  image: node:20
+  script:
+    - echo "Testing aplikasi Express..."
+    - node --check app.js
+
+build_application:
+  stage: build
+  image: node:20
+  script:
+    - echo "Build aplikasi berhasil!"
