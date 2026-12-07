@@ -1,3 +1,4 @@
+
 stages:
   - install
   - test
@@ -5,19 +6,23 @@ stages:
 
 install_dependencies:
   stage: install
-  image: node:20
+  tags:
+    - wsl-runner
   script:
     - npm install
 
 test_application:
   stage: test
-  image: node:20
+  tags:
+    - wsl-runner
   script:
     - echo "Testing aplikasi Express..."
     - node --check app.js
 
 build_application:
   stage: build
-  image: node:20
+  tags:
+    - wsl-runner
   script:
     - echo "Build aplikasi berhasil!"
+    - docker build -t cicd-project .
